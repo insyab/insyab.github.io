@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>انسياب INSYAB</title>
+<meta name="claude:search" content="موقع تعريفي لفكرة هاكثون اسمها انسياب: مسار الميقات الذكي، نظام ذكاء اصطناعي يتنبأ بازدحام الحافلات في مواقيت الطائف ويعيد توزيع وصولها. يضم غرفة تحكم تفاعلية بمحاكاة حية، وتجربة راكب متعددة اللغات على شاشة جوال، ومخطط فجوة السكن والميقات. تصميم داكن بلون الورد الطائفي والفيروزي مع رسم لجبال الطائف عند الغروب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1d0a17;--s1:#2a0f22;--s2:#3a162f;--ln:#4e2140;--ink:#fdf0f4;--mut:#d8b6c6;--rose:#ff4f7b;--tq:#3fe0c5;--sand:#f7c99b;--ok:#3ddc97;--warn:#ffa940;--bad:#ff4d5e;--hd:'Alexandria','IBM Plex Sans Arabic',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hd);line-height:1.15;margin:0 0 .5em;font-weight:800}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{font-size:18px;color:var(--mut);max-width:62ch}
+.mut{color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+.scroll{overflow-x:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--tq);outline-offset:3px;border-radius:8px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(29,10,23,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px;padding-inline:max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--hd);font-weight:800;font-size:20px;text-decoration:none;flex:none}
+.logo small{font-size:12px;color:var(--tq);font-weight:700;letter-spacing:.06em}
+nav .scroll{display:flex;gap:4px;margin-inline-start:auto;scrollbar-width:none}
+nav .scroll a{text-decoration:none;color:var(--mut);padding:10px 12px;border-radius:10px;font-size:15px;white-space:nowrap}
+nav .scroll a:hover{color:var(--ink);background:var(--s1)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.brand{font-family:var(--hd);font-weight:800;font-size:clamp(56px,9vw,104px);line-height:1;margin:0;color:var(--ink)}
+.brand span{display:block;font-size:.26em;color:var(--rose);margin-top:14px;font-weight:700;letter-spacing:.04em}
+.hero h1{font-size:clamp(26px,3.2vw,38px);font-weight:700;margin:22px 0 14px;color:var(--sand)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 34px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:14px;font-weight:700;text-decoration:none;border:1px solid var(--ln);background:var(--s1)}
+.btn.p{background:var(--rose);border-color:var(--rose);color:#2a0716}
+.btn:hover{filter:brightness(1.08)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;border-top:1px solid var(--ln);padding-top:22px}
+.facts b{display:block;font-family:var(--hd);font-size:clamp(22px,2.6vw,30px);color:var(--tq);line-height:1.2}
+.facts span{font-size:13px;color:var(--mut);line-height:1.4;display:block;margin-top:4px}
+.art{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px -30px #000}
+.art svg{display:block;width:100%;height:auto}
+.chip{position:absolute;background:rgba(29,10,23,.9);border:1px solid var(--ln);border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.45;display:flex;gap:10px;align-items:center}
+.chip b{font-family:var(--hd);font-size:16px;display:block}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c,var(--ok));box-shadow:0 0 0 4px color-mix(in srgb,var(--c,var(--ok)) 25%,transparent)}
+.c1{top:16px;inset-inline-start:16px}.c2{top:86px;inset-inline-start:16px}.c3{bottom:16px;inset-inline-end:16px;max-width:260px}
+
+/* challenge */
+.ch{background:var(--s1)}
+.chg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px)}
+.big{font-family:var(--hd);font-size:clamp(28px,3.6vw,42px);line-height:1.3;font-weight:700}
+.big em{font-style:normal;color:var(--rose)}
+.prob{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.prob div{background:var(--bg);border:1px solid var(--ln);border-radius:20px;padding:22px}
+.prob h3{color:var(--sand)}
+.prob p{margin:0;color:var(--mut);font-size:15px}
+
+/* live */
+.lhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}
+.sw{display:flex;align-items:center;gap:14px;background:var(--s1);border:1px solid var(--ln);border-radius:18px;padding:10px 12px 10px 18px;min-height:56px}
+.sw button{width:62px;height:34px;border-radius:20px;border:0;background:var(--s2);position:relative;transition:background .25s}
+.sw button::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:26px;height:26px;border-radius:50%;background:var(--mut);transition:all .25s}
+.sw button[aria-pressed=true]{background:var(--tq)}
+.sw button[aria-pressed=true]::after{inset-inline-start:32px;background:#06302a}
+.sw b{display:block;font-family:var(--hd)}
+.sw span{font-size:13px;color:var(--mut)}
+.alert{display:flex;gap:14px;align-items:center;border-radius:18px;padding:16px 20px;margin-bottom:20px;background:color-mix(in srgb,var(--c) 14%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
+.alert b{font-family:var(--hd);font-size:17px}
+.alert p{margin:0;font-size:14px;color:var(--mut)}
+.board{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+.pane{background:var(--s1);border:1px solid var(--ln);border-radius:24px;padding:20px}
+.pane h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pane h3 small{font-family:'IBM Plex Sans Arabic';font-weight:500;font-size:13px;color:var(--mut)}
+.gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.g{background:var(--s1);border:1px solid var(--ln);border-radius:24px;padding:20px;border-top:0;position:relative;overflow:hidden}
+.g .top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.g .pc{font-family:var(--hd);font-weight:800;font-size:clamp(40px,5vw,56px);line-height:1;color:var(--c);margin:12px 0 6px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:5px 12px;border-radius:30px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+.meter{height:10px;border-radius:10px;background:var(--s2);overflow:hidden;margin:10px 0 16px}
+.meter i{display:block;height:100%;background:var(--c);border-radius:10px;transition:width .5s}
+.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cnt div{background:var(--bg);border-radius:14px;padding:10px}
+.cnt b{font-family:var(--hd);font-size:22px;display:block;line-height:1.2}
+.cnt span{font-size:13px;color:var(--mut);line-height:1.3;display:block}
+.tl{display:flex;align-items:center;gap:14px;margin-top:12px}
+.tl label{font-size:14px;color:var(--mut);flex:none}
+.tl output{font-family:var(--hd);font-weight:700;color:var(--tq);flex:none;min-width:84px}
+input[type=range]{flex:1;accent-color:var(--tq);height:44px}
+#chart{width:100%;height:240px;display:block}
+#map{width:100%;height:auto;display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:start;color:var(--mut);font-weight:500;font-size:13px;padding:8px 10px;border-bottom:1px solid var(--ln)}
+td{padding:11px 10px;border-bottom:1px solid var(--ln);vertical-align:top}
+td b{font-weight:600}
+.act{display:inline-block;font-weight:700;font-size:13px;padding:4px 10px;border-radius:10px;background:var(--s2);color:var(--mut);white-space:nowrap}
+.act.on{background:color-mix(in srgb,var(--tq) 18%,transparent);color:var(--tq)}
+.sms{display:grid;gap:10px;max-height:330px;overflow:auto}
+.msg{background:var(--bg);border:1px solid var(--ln);border-radius:16px 16px 4px 16px;padding:12px 14px;font-size:14px}
+.msg small{display:block;color:var(--tq);font-weight:700;margin-bottom:4px}
+.empty{color:var(--mut);font-size:14px;padding:24px;text-align:center;border:1px dashed var(--ln);border-radius:16px}
+.rep{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:12px;min-height:44px;padding:0 12px;width:100%}
+.rep button,.opt button,.langs button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);font-weight:600}
+.rep button:hover,.langs button:hover,.opt button:hover{border-color:var(--tq)}
+.feed{display:grid;gap:8px}
+.feed div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:10px 12px;font-size:14px}
+.feed i{font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:8px;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c)}
+.feed span{color:var(--mut);font-size:13px}
+.stack-col{display:grid;gap:20px}
+
+/* parts */
+.parts{background:var(--s1)}
+.pg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:34px}
+.pt{background:var(--bg);border:1px solid var(--ln);border-radius:24px;padding:24px;grid-column:span 2}
+.pt.w{grid-column:span 6;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px}
+.pt.h{grid-column:span 3}
+.ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--k,var(--rose)) 16%,transparent);color:var(--k,var(--rose));margin-bottom:16px}
+.ic svg{width:28px;height:28px}
+.pt p{color:var(--mut);font-size:15px;margin:0}
+.sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sub div{background:var(--s1);border-radius:18px;padding:18px}
+.sub h4{font-family:var(--hd);margin:10px 0 6px;font-size:16px;color:var(--sand)}
+.sub p{font-size:14px}
+.sub svg{display:block;height:84px;width:100%}
+
+/* rider */
+.rg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,72px);align-items:center}
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.langs button[aria-pressed=true]{background:var(--tq);color:#06302a;border-color:var(--tq)}
+.feat{display:grid;gap:14px;margin-top:10px}
+.feat div{display:flex;gap:14px;align-items:flex-start}
+.feat .ic{margin:0;flex:none;width:44px;height:44px}
+.feat .ic svg{width:22px;height:22px}
+.feat p{margin:0;color:var(--mut);font-size:15px}
+.feat b{color:var(--ink);display:block;font-family:var(--hd);font-weight:700}
+.phone{width:320px;max-width:100%;border-radius:44px;background:#0c0409;padding:12px;border:1px solid #5b2a4a;box-shadow:0 40px 90px -30px #000,inset 0 0 0 2px #2a1020}
+.scr{border-radius:34px;background:#fbf3f6;color:#2a0f22;overflow:hidden;min-height:600px;position:relative}
+.notch{width:110px;height:26px;background:#0c0409;border-radius:0 0 16px 16px;margin:0 auto}
+.ph{padding:14px 20px 20px}
+.ph .hi{font-family:var(--hd);font-weight:700;font-size:20px;margin:6px 0 14px;line-height:1.3}
+.card{background:#fff;border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 4px 18px -8px rgba(80,20,50,.25)}
+.card small{color:#8a5a72;font-size:13px;display:block}
+.card b{font-family:var(--hd);font-size:18px}
+.lot{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:10px}
+.lot i{height:26px;border-radius:5px;background:#eadbe2}
+.lot i.me{background:var(--rose);box-shadow:0 0 0 3px #ffd0dc}
+.bar2{display:flex;align-items:center;gap:10px;background:#2a0f22;color:#fdf0f4;border-radius:16px;padding:12px 14px;font-size:14px;font-weight:600;margin-bottom:12px}
+.bar2 .dot{--c:var(--tq)}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fl div{background:#fff;border-radius:14px;padding:10px 12px;font-size:14px;box-shadow:0 4px 14px -8px rgba(80,20,50,.25)}
+.fl span{display:block;color:#8a5a72;font-size:13px}
+.ann{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.annt{background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:14px 16px;font-size:15px;margin-top:12px}
+
+/* gap */
+.gap{background:var(--s1)}
+.tline{margin:34px 0 10px}
+.hrs{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);direction:ltr;margin-bottom:8px}
+.track{display:flex;direction:ltr;height:84px;border-radius:20px;overflow:hidden;gap:4px}
+.track div{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 18px;direction:rtl;font-size:14px}
+.track b{font-family:var(--hd);font-size:16px}
+.t1{background:var(--s2)}
+.t2{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--rose) 30%,var(--bg)) 0 12px,color-mix(in srgb,var(--rose) 18%,var(--bg)) 12px 24px);color:var(--ink)}
+.t2.f{background:var(--tq);color:#06302a}
+.t3{background:var(--rose);color:#2a0716}
+.opt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.opt button{text-align:start;padding:18px;border-radius:20px;background:var(--bg);display:block;min-height:120px}
+.opt button b{font-family:var(--hd);display:block;font-size:17px;margin-bottom:6px}
+.opt button span{color:var(--mut);font-size:14px;line-height:1.55;display:block}
+.opt button[aria-pressed=true]{border-color:var(--tq);box-shadow:inset 0 0 0 1px var(--tq)}
+
+/* privacy */
+.priv{background:var(--rose);color:#2a0716}
+.priv .lead{color:#4a0f26}
+.pv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}
+.pv div{border-top:2px solid #2a0716;padding-top:18px}
+.pv b{font-family:var(--hd);font-size:clamp(26px,3vw,36px);display:block;line-height:1.2;margin-bottom:8px}
+.pv p{margin:0;font-size:15px}
+
+/* tech */
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,.9fr) auto minmax(0,1fr);gap:16px;align-items:center;margin-top:34px}
+.col{display:grid;gap:10px}
+.col div{background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:12px 16px;font-size:15px}
+.col div small{display:block;color:var(--mut);font-size:13px}
+.core{background:var(--tq);color:#06302a;border-radius:28px;padding:28px 22px;text-align:center}
+.core b{font-family:var(--hd);font-size:22px;display:block;margin-bottom:6px}
+.core p{margin:0;font-size:14px}
+.arr{color:var(--rose);font-size:30px;font-family:var(--hd)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chips span{border:1px solid var(--ln);border-radius:30px;padding:8px 16px;font-size:14px;background:var(--s1)}
+
+/* impact */
+.imp{background:var(--s1)}
+.ig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:34px}
+.ig div{background:var(--bg);border:1px solid var(--ln);border-radius:24px;padding:24px;grid-column:span 2}
+.ig div:nth-child(n+4){grid-column:span 3}
+.ig h3{color:var(--sand)}
+.ig p{margin:0;color:var(--mut);font-size:15px}
+.ig .hl{background:var(--tq);color:#06302a;border-color:var(--tq)}
+.ig .hl h3,.ig .hl p{color:#06302a}
+footer{border-top:1px solid var(--ln)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+
+@media(max-width:980px){.hero,.chg,.board,.rg{grid-template-columns:minmax(0,1fr)}.phone{margin-inline:auto}.flow{grid-template-columns:minmax(0,1fr)}.arr{transform:rotate(90deg);justify-self:center}.pt,.pt.h{grid-column:span 3}.pt.w{grid-template-columns:minmax(0,1fr)}.ig div,.ig div:nth-child(n+4){grid-column:span 3}}
+@media(max-width:640px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.prob,.gauges,.sub,.opt,.pv{grid-template-columns:minmax(0,1fr)}.pt,.pt.h,.ig div,.ig div:nth-child(n+4){grid-column:span 6}.chip.c2{display:none}.chip{font-size:12px;padding:8px 10px}.chip b{font-size:14px}.c3{max-width:200px}.track div{padding:0 10px;font-size:12px}.track b{font-size:13px}.logo small{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 22c6 0 6-10 12-10s6 10 12 10" fill="none" stroke="#ff4f7b" stroke-width="3.4" stroke-linecap="round"/><path d="M4 27c6 0 6-6 12-6s6 6 12 6" fill="none" stroke="#3fe0c5" stroke-width="3.4" stroke-linecap="round"/><circle cx="16" cy="6" r="3" fill="#f7c99b"/></svg>انسياب <small>INSYAB</small></a>
+  <div class="scroll">
+    <a href="#challenge">التحدي</a><a href="#live">غرفة التحكم</a><a href="#parts">المكونات</a><a href="#rider">تجربة الراكب</a><a href="#gap">السكن والانتظار</a><a href="#tech">التقنية</a><a href="#impact">الأثر</a>
+  </div>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap hero">
+  <div>
+    <p class="brand">انسياب<span>INSYAB · مسار الميقات الذكي</span></p>
+    <h1>نظام ذكاء اصطناعي ينظّم تدفق حافلات ومركبات ضيوف الرحمن في مواقيت الطائف</h1>
+    <p class="lead">يعمل كـ«مراقب حركة جوية» للحافلات القادمة إلى السيل الكبير ووادي محرم: يتنبأ بالاختناق قبل وقوعه، ويعيد توزيع الوصول، ويحوّل ساعات الانتظار إلى زيارة لمعالم الطائف.</p>
+    <div class="cta"><a class="btn p" href="#live">جرّب غرفة التحكم الحية</a><a class="btn" href="#parts">كيف يعمل النظام</a></div>
+    <div class="facts">
+      <div><b>30–60 د</b><span>إنذار مبكر قبل الاختناق</span></div>
+      <div><b>ميقاتان</b><span>السيل الكبير ووادي محرم</span></div>
+      <div><b>بلا تطبيق</b><span>صفحة ويب عبر QR على كل كرسي</span></div>
+      <div><b>بلا وجوه</b><span>بيانات مجمّعة دون هويات</span></div>
+    </div>
+  </div>
+  <div class="art">
+    <svg viewBox="0 0 640 540" role="img" aria-label="رسم لجبال الطائف عند الغروب وحافلات تصعد الطريق نحو مبنى الميقات داخل سياج جغرافي">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b0b24"/><stop offset=".55" stop-color="#a8345e"/><stop offset="1" stop-color="#f6a27c"/></linearGradient>
+        <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c25a7c"/><stop offset="1" stop-color="#9c3d64"/></linearGradient>
+        <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a2652"/><stop offset="1" stop-color="#5a1a40"/></linearGradient>
+        <linearGradient id="bld" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff4f0"/><stop offset="1" stop-color="#f1cfc6"/></linearGradient>
+      </defs>
+      <rect width="640" height="540" fill="url(#sky)"/>
+      <circle cx="430" cy="268" r="62" fill="#ffd9b0"/>
+      <circle cx="430" cy="268" r="92" fill="#ffd9b0" opacity=".18"/>
+      <path d="M0 300 L70 250 L130 280 L210 210 L280 262 L350 228 L430 280 L520 220 L590 260 L640 236 V540 H0Z" fill="url(#far)"/>
+      <path d="M0 350 C60 320 110 300 170 318 C230 336 260 280 330 288 C400 296 430 330 500 312 C560 296 600 300 640 290 V540 H0Z" fill="url(#mid)"/>
+      <path d="M330 288 C400 296 430 330 500 312 L470 340 C430 345 400 320 340 310Z" fill="#3e1030" opacity=".45"/>
+      <path d="M0 400 C90 380 160 372 240 384 C330 398 420 372 520 388 C580 398 620 392 640 388 V540 H0Z" fill="#3a1030"/>
+      <path d="M0 400 C90 380 160 372 240 384" fill="none" stroke="#c25a7c" stroke-width="2" opacity=".6"/>
+      <ellipse cx="160" cy="430" rx="132" ry="42" fill="none" stroke="#3fe0c5" stroke-width="2.5" stroke-dasharray="8 8" opacity=".95"/>
+      <ellipse cx="160" cy="430" rx="132" ry="42" fill="#3fe0c5" opacity=".08"/>
+      <ellipse cx="160" cy="430" rx="132" ry="42" fill="none" stroke="#3fe0c5" stroke-width="2"><animate attributeName="rx" values="132;160" dur="3s" repeatCount="indefinite"/><animate attributeName="ry" values="42;56" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="3s" repeatCount="indefinite"/></ellipse>
+      <ellipse cx="160" cy="424" rx="96" ry="10" fill="#1d0a17" opacity=".55"/>
+      <g>
+        <rect x="80" y="352" width="160" height="70" rx="4" fill="url(#bld)"/>
+        <rect x="200" y="352" width="40" height="70" fill="#d9a9a4" opacity=".55"/>
+        <rect x="70" y="344" width="180" height="12" rx="3" fill="#fff8f4"/>
+        <path d="M96 422 v-34 a12 12 0 0 1 24 0 v34Z M132 422 v-34 a12 12 0 0 1 24 0 v34Z M168 422 v-34 a12 12 0 0 1 24 0 v34Z M204 422 v-34 a12 12 0 0 1 24 0 v34Z" fill="#6b2348"/>
+        <rect x="246" y="282" width="16" height="140" fill="#fff4f0"/>
+        <rect x="256" y="282" width="6" height="140" fill="#d9a9a4" opacity=".6"/>
+        <rect x="242" y="300" width="24" height="7" fill="#fff8f4"/>
+        <path d="M246 282 l8 -22 l8 22Z" fill="#fff8f4"/>
+        <circle cx="254" cy="256" r="2.6" fill="#ffd9b0"/>
+      </g>
+      <path id="road" d="M660 520 C560 512 520 486 470 470 C420 454 400 476 340 462 C290 450 280 436 250 440" fill="none" stroke="#1d0a17" stroke-width="22" stroke-linecap="round"/>
+      <path d="M660 520 C560 512 520 486 470 470 C420 454 400 476 340 462 C290 450 280 436 250 440" fill="none" stroke="#f7c99b" stroke-width="2" stroke-dasharray="10 12" opacity=".7"/>
+      <g id="bus"><rect x="-20" y="-8" width="40" height="16" rx="4" fill="#fdf0f4"/><rect x="-16" y="-4" width="26" height="6" rx="1.5" fill="#3a1030"/><rect x="12" y="-4" width="6" height="6" rx="1" fill="#3fe0c5"/><rect x="-20" y="4" width="40" height="4" rx="2" fill="#ff4f7b"/></g>
+      <use href="#bus"><animateMotion dur="12s" repeatCount="indefinite" rotate="auto"><mpath href="#road"/></animateMotion></use>
+      <use href="#bus"><animateMotion dur="12s" begin="-4s" repeatCount="indefinite" rotate="auto"><mpath href="#road"/></animateMotion></use>
+      <use href="#bus"><animateMotion dur="12s" begin="-8s" repeatCount="indefinite" rotate="auto"><mpath href="#road"/></animateMotion></use>
+      <text x="160" y="500" text-anchor="middle" font-family="Alexandria" font-size="15" font-weight="700" fill="#3fe0c5">سياج جغرافي · ثبات دقيقتين = +1</text>
+      <text x="560" y="470" text-anchor="middle" font-family="Alexandria" font-size="14" font-weight="700" fill="#f7c99b">طريق السيل</text>
+    </svg>
+    <div class="chip c1" style="--c:var(--warn)"><i class="dot"></i><div><b>السيل الكبير · 84%</b>متوقع بعد 20 دقيقة</div></div>
+    <div class="chip c2" style="--c:var(--ok)"><i class="dot"></i><div><b>وادي محرم · 43%</b>انسيابي الآن</div></div>
+    <div class="chip c3" style="--c:var(--bad)"><i class="dot"></i><div><b>اختناق متوقع بعد 25 دقيقة</b>تم توجيه 5 حافلات برسائل نصية</div></div>
+  </div>
+</div></header>
+
+<section class="band ch" id="challenge"><div class="wrap chg">
+  <div>
+    <h2>التحدي</h2>
+    <p class="big">المشكلة ليست في كثرة الأعداد وحدها، بل في <em>الوصول العشوائي والمتزامن</em> لعشرات الحافلات في اللحظة نفسها.</p>
+    <p class="lead">فتمتلئ المواقف والمرافق فجأة، ويطول الانتظار، ويتأخر التفويج إلى مكة.</p>
+  </div>
+  <div class="prob">
+    <div><h3>وصول متزامن</h3><p>عشرات الحافلات والمركبات تصل إلى السيل الكبير ووادي محرم في التوقيت نفسه دون أي تنسيق مسبق.</p></div>
+    <div><h3>فجوة السكن والميقات</h3><p>قد ينتهي حجز السكن قبل موعد الدخول للميقات بساعات، فيقضي المعتمرون هذا الوقت داخل الحافلات.</p></div>
+    <div><h3>لغات متعددة</h3><p>ركاب من جنسيات مختلفة يصعب عليهم معرفة المرافق داخل الميقات والعودة إلى حافلتهم.</p></div>
+    <div><h3>حلول تحدّ من الانتشار</h3><p>الحلول الحالية تطلب تحميل تطبيق أو تعتمد على تصوير الوجوه، فتضعف الاستخدام وتثير مخاوف الخصوصية.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="live"><div class="wrap">
+  <div class="lhead">
+    <div><h2>غرفة التحكم الموحدة</h2><p class="lead" style="margin:0">حرّك مؤشر الزمن لترى التنبؤ خلال الساعة القادمة، ثم فعّل الموازنة الديناميكية وشاهد كيف يعيد النظام توزيع الحافلات.</p></div>
+    <div class="sw"><div><b>الموازنة الديناميكية</b><span id="swl">متوقفة: الوصول كما هو</span></div><button id="bal" aria-pressed="false" aria-label="تفعيل الموازنة الديناميكية"></button></div>
+  </div>
+  <div class="alert" id="alert"></div>
+  <div class="board">
+    <div class="stack-col">
+      <div class="pane">
+        <h3>الخريطة الحية <small>مخطط توضيحي للطريقين والميقاتين</small></h3>
+        <svg id="map" viewBox="0 0 600 330" role="img" aria-label="مخطط يوضح الطائف وتفرع طريقي السيل والهدا إلى ميقاتي السيل الكبير ووادي محرم">
+          <path id="rS" d="M540 170 L400 170 C330 170 300 80 210 80 L110 80" fill="none" stroke="#4e2140" stroke-width="16" stroke-linecap="round"/>
+          <path id="rM" d="M400 170 C330 170 300 260 210 260 L110 260" fill="none" stroke="#4e2140" stroke-width="16" stroke-linecap="round"/>
+          <path d="M540 170 L400 170 C330 170 300 80 210 80 L110 80" fill="none" stroke="#f7c99b" stroke-width="1.5" stroke-dasharray="6 8" opacity=".5"/>
+          <path d="M400 170 C330 170 300 260 210 260 L110 260" fill="none" stroke="#f7c99b" stroke-width="1.5" stroke-dasharray="6 8" opacity=".5"/>
+          <g id="reroute" opacity="0"><path d="M420 150 C 380 130 360 190 330 214" fill="none" stroke="#3fe0c5" stroke-width="3" stroke-dasharray="6 6"/><path d="M330 214 l12 -2 l-6 -10Z" fill="#3fe0c5"/><text x="440" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#3fe0c5">تحويل قبل التفرع</text></g>
+          <g id="rest" opacity="0"><rect x="262" y="96" width="74" height="30" rx="10" fill="#3a162f" stroke="#3fe0c5"/><text x="299" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#fdf0f4">استراحة فرز</text></g>
+          <g id="dots"></g>
+          <circle cx="540" cy="170" r="16" fill="#f7c99b"/><text x="540" y="210" text-anchor="middle" font-size="15" font-weight="700" fill="#fdf0f4">الطائف</text>
+          <circle cx="400" cy="170" r="7" fill="#d8b6c6"/><text x="400" y="200" text-anchor="middle" font-size="13" fill="#d8b6c6">التفرع</text>
+          <text x="300" y="62" text-anchor="middle" font-size="13" fill="#d8b6c6">طريق السيل</text>
+          <text x="300" y="296" text-anchor="middle" font-size="13" fill="#d8b6c6">طريق الهدا</text>
+          <circle id="hS" cx="90" cy="80" r="34" opacity=".25"/><circle id="nS" cx="90" cy="80" r="20"/>
+          <text x="90" y="134" text-anchor="middle" font-size="15" font-weight="700" fill="#fdf0f4">السيل الكبير</text>
+          <circle id="hM" cx="90" cy="260" r="34" opacity=".25"/><circle id="nM" cx="90" cy="260" r="20"/>
+          <text x="90" y="314" text-anchor="middle" font-size="15" font-weight="700" fill="#fdf0f4">وادي محرم</text>
+        </svg>
+      </div>
+      <div class="pane">
+        <h3>التنبؤ بالإشغال خلال 60 دقيقة <small>نسبة من الطاقة الاستيعابية</small></h3>
+        <svg id="chart" role="img" aria-label="منحنى التنبؤ بنسبة الإشغال في الميقاتين"></svg>
+        <div class="tl"><label for="tm">مؤشر الزمن</label><input type="range" id="tm" min="0" max="12" step="1" value="6"><output id="tmo">+30 دقيقة</output></div>
+      </div>
+    </div>
+    <div class="stack-col">
+      <div class="gauges" id="gauges"></div>
+      <div class="pane">
+        <h3>بلاغات المرافق <small>تصل من ملصقات QR الثابتة</small></h3>
+        <label for="zone" class="note">جرّب إرسال بلاغ كما يفعل العامل بعد مسح الملصق</label>
+        <select id="zone"><option>دورات المياه · المنطقة 3</option><option>برادات المياه · الممر الشرقي</option><option>المواقف · الصف C</option><option>دورات المياه · المنطقة 1</option></select>
+        <div class="rep"><button data-t="0">نظافة</button><button data-t="1">صيانة</button><button data-t="2">مياه</button><button data-t="3">زحام</button></div>
+        <div class="feed" id="feed"></div>
+      </div>
+    </div>
+  </div>
+  <div class="board" style="margin-top:20px">
+    <div class="pane">
+      <h3>الحافلات القادمة <small>من بيانات GPS والتصاريح المسجلة</small></h3>
+      <div class="scroll"><table class="stack"><thead><tr><th>الحافلة</th><th>الركاب واللغة</th><th>الطريق</th><th>الوصول</th><th>التوجيه</th></tr></thead><tbody id="buses"></tbody></table></div>
+    </div>
+    <div class="pane">
+      <h3>رسائل التوجيه <small>إلى السائق ومشرف الحملة</small></h3>
+      <div class="sms" id="sms"></div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:16px">كل الأرقام والحافلات والحملات في هذا العرض بيانات محاكاة توضيحية.</p>
+</div></section>
+
+<section class="band parts" id="parts"><div class="wrap">
+  <h2>خمسة مكونات تعمل كمنظومة واحدة</h2>
+  <p class="lead">من لحظة تحرك الحافلة من سكنها في الطائف حتى عودة آخر راكب إلى مقعده.</p>
+  <div class="pg">
+    <div class="pt h"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/></svg></div><h3>التنبؤ بالوصول</h3><p>يحلل بيانات GPS لحافلات الحملات القادمة على طريقي السيل والهدا، ويحسب السعة المتوقعة في كل ميقات بنماذج تعلم الآلة قبل الاختناق بـ30 إلى 60 دقيقة.</p></div>
+    <div class="pt h" style="--k:var(--tq)"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg></div><h3>الموازنة الديناميكية</h3><p>يوجّه الحافلات تلقائياً برسائل نصية إلى السائق ومشرف الحملة بأحد ثلاثة خيارات: تعديل وقت الوصول، أو التهدئة في استراحات فرز، أو التحويل إلى الميقات البديل قبل تفرع الطرق.</p></div>
+    <div class="pt w">
+      <div><div class="ic" style="--k:var(--sand)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div><h3>التحقق والعدّ الآلي وبلاغات المرافق</h3><p>دون أجهزة مسح يدوية ودون توقيف الحافلات. ثلاثة مسارات مستقلة تصحّح التنبؤات لحظياً.</p></div>
+      <div class="sub">
+        <div><svg viewBox="0 0 200 84" aria-hidden="true"><ellipse cx="100" cy="44" rx="86" ry="32" fill="rgba(63,224,197,.1)" stroke="#3fe0c5" stroke-width="2" stroke-dasharray="6 6"/><rect x="80" y="36" width="40" height="16" rx="4" fill="#fdf0f4"/><rect x="80" y="48" width="40" height="4" rx="2" fill="#ff4f7b"/><text x="100" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#3fe0c5">2:00 ← +1</text></svg><h4>عدّ الحافلات</h4><p>سياج جغرافي حول الميقات مربوط بتصاريح الحافلات، بشرط ثبات دقيقتين داخل النطاق: +1 دخول و−1 خروج، فلا يُحتسب عابرو الطريق.</p></div>
+        <div><svg viewBox="0 0 200 84" aria-hidden="true"><rect x="20" y="10" width="10" height="64" rx="3" fill="#4e2140"/><rect x="170" y="10" width="10" height="64" rx="3" fill="#4e2140"/><rect x="88" y="4" width="24" height="14" rx="3" fill="#f7c99b"/><path d="M100 18 L70 60 H130Z" fill="rgba(247,201,155,.15)"/><rect x="60" y="54" width="34" height="16" rx="5" fill="#ffd34d"/><rect x="106" y="54" width="34" height="16" rx="5" fill="#d8b6c6"/></svg><h4>السيارات الخاصة والتاكسي</h4><p>عدّاد منفصل تماماً بكاميرا تصنيف عند البوابات تفرّق بين التاكسي والسيارة الخاصة، دون تسجيل الركاب أو خلطها بسعة الحافلات.</p></div>
+        <div><svg viewBox="0 0 200 84" aria-hidden="true"><rect x="70" y="8" width="60" height="60" rx="8" fill="#fdf0f4"/><g fill="#2a0f22"><rect x="78" y="16" width="16" height="16" rx="2"/><rect x="106" y="16" width="16" height="16" rx="2"/><rect x="78" y="44" width="16" height="16" rx="2"/><rect x="104" y="42" width="6" height="6"/><rect x="114" y="50" width="8" height="8"/><rect x="98" y="34" width="6" height="6"/></g><text x="100" y="82" text-anchor="middle" font-size="12" fill="#d8b6c6">دورات المياه · المنطقة 3</text></svg><h4>بلاغات المرافق السريعة</h4><p>ملصق QR ثابت لكل منطقة يفتح صفحة بخيارات جاهزة: نظافة، صيانة، مياه، زحام، تصل فوراً للقسم المختص بالمكان الدقيق.</p></div>
+      </div>
+    </div>
+    <div class="pt h" style="--k:var(--sand)"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h18M5 20V10l7-5 7 5v10M10 20v-5h4v5"/></svg></div><h3>ربط السكن بالحملة</h3><p>يربط موعد خروج كل حملة من سكنها بموعد دخولها المتوقع للميقات، ويقترح عند وجود فجوة تمديد السكن أو زيارة معلم أو نشاطاً على الطريق، ويعيد ترتيب الجدول تلقائياً عند أي تأخير.</p></div>
+    <div class="pt h" style="--k:var(--tq)"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>تجربة الراكب دون تطبيق</h3><p>إعلان صوتي تلقائي بلغات الركاب عند الاقتراب من الميقات، وQR على كل كرسي يفتح صفحة ويب، وتنبيه عبر المتصفح أو رسالة نصية قبل تحرك الحافلة.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="rider"><div class="wrap rg">
+  <div>
+    <h2>الراكب يمسح الرمز… والصفحة تتحدث لغته</h2>
+    <p class="lead">لا تطبيق ولا تسجيل. على كل كرسي رمز QR يفتح صفحة ويب تعرض المرافق القريبة، وموقع الحافلة، وموعد العودة إليها. اختر لغة لترى الصفحة كما يراها الراكب.</p>
+    <div class="langs" id="langs"></div>
+    <div class="feat">
+      <div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4zM17 9a4 4 0 0 1 0 6"/></svg></div><p><b>إعلان صوتي حسب الموقع</b>يُشغَّل تلقائياً عند اقتراب الحافلة من الميقات بلغات ركابها، بالتحويل الآلي من النص إلى صوت.</p></div>
+      <div><div class="ic" style="--k:var(--tq)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg></div><p><b>تنبيه قبل التحرك</b>يصل للراكب عبر المتصفح أو برسالة نصية بموقع الحافلة قبل تحركها.</p></div>
+    </div>
+    <div class="ann"><a class="btn p" href="guest.html">جرّب تجربة الضيف كاملة</a><button class="btn" id="say">استمع للإعلان الصوتي</button><span class="note">يعمل إن كان المتصفح يدعم القراءة الصوتية</span></div>
+    <div class="annt" id="annt"></div>
+  </div>
+  <div class="phone"><div class="scr"><div class="notch"></div><div class="ph" id="ph"></div></div></div>
+</div></section>
+
+<section class="band gap" id="gap"><div class="wrap">
+  <h2>ساعتا انتظار تتحولان إلى زيارة للطائف</h2>
+  <p class="lead">مثال: ينتهي حجز السكن الساعة العاشرة، ولا يُتاح الدخول للميقات إلا الساعة الثانية عشرة. بدل ساعتين داخل الحافلة، يقترح النظام على الحملة خياراً يناسبها.</p>
+  <div class="tline">
+    <div class="hrs"><span>08:00</span><span>10:00</span><span>12:00</span><span>14:00</span></div>
+    <div class="track"><div class="t1"><b>في السكن</b>حتى نهاية الحجز</div><div class="t2" id="gapb"><b>فجوة ساعتين</b>انتظار داخل الحافلة</div><div class="t3"><b>دخول الميقات</b>الموعد المحسوب</div></div>
+  </div>
+  <div class="opt" id="opt"></div>
+  <p class="note" style="margin-top:14px">يُعاد ترتيب الجدول تلقائياً عند حدوث أي تأخير أو حالة طارئة.</p>
+</div></section>
+
+<section class="band priv" id="privacy"><div class="wrap">
+  <h2>الخصوصية جزء من التصميم</h2>
+  <p class="lead">صُمم النظام ليكون أسهل في الانتشار وأقل إثارة للمخاوف من الحلول الحالية.</p>
+  <div class="pv">
+    <div><b>لا تصوير للوجوه</b><p>الكاميرات عند البوابات تصنّف المركبات فقط: تاكسي أو سيارة خاصة.</p></div>
+    <div><b>لا تطبيق يُحمَّل</b><p>صفحة ويب عبر QR، ورسائل نصية، وإعلانات صوتية تصل للجميع.</p></div>
+    <div><b>لا هويات في اللوحة</b><p>لوحة التحكم تعرض بيانات مجمّعة فقط، دون أسماء أو هويات الحجاج.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="tech"><div class="wrap">
+  <h2>كيف تتدفق البيانات</h2>
+  <p class="lead">مصادر بيانات قائمة أو بسيطة التركيب، ومحرك تنبؤ واحد، ومخرجات تصل لكل طرف بالقناة التي يستخدمها أصلاً.</p>
+  <div class="flow">
+    <div class="col"><div>تتبع GPS للحافلات<small>طريقا السيل والهدا</small></div><div>السياج الجغرافي<small>عدّ الدخول والخروج</small></div><div>كاميرات البوابات<small>تصنيف السيارات والتاكسي</small></div><div>ملصقات QR ثابتة<small>بلاغات المرافق</small></div><div>مواعيد السكن والحملات<small>الخروج والحجز</small></div></div>
+    <span class="arr" aria-hidden="true">←</span>
+    <div class="core"><b>محرك انسياب</b><p>نماذج تعلم الآلة تتنبأ بالسعة في كل ميقات، وتختار أفضل توزيع للوصول، وتعيد الجدولة لحظياً.</p></div>
+    <span class="arr" aria-hidden="true">←</span>
+    <div class="col"><div>رسائل نصية<small>للسائق ومشرف الحملة</small></div><div>إعلان صوتي متعدد اللغات<small>داخل الحافلة</small></div><div>صفحة الراكب<small>عبر QR الكرسي</small></div><div>لوحة التحكم الموحدة<small>المرور والتنظيم والصيانة والنظافة</small></div><div>مقترحات سياحية<small>للحملات عند الفجوات</small></div></div>
+  </div>
+  <div class="chips"><span>الذكاء الاصطناعي وتعلم الآلة</span><span>تتبع GPS</span><span>السياج الجغرافي Geofencing</span><span>كاميرات تصنيف المركبات</span><span>رموز QR ثابتة</span><span>صفحات ويب متعددة اللغات</span><span>الرسائل النصية SMS</span><span>تحويل النص إلى صوت TTS</span></div>
+</div></section>
+
+<section class="band imp" id="impact"><div class="wrap">
+  <h2>الأثر المتوقع</h2>
+  <p class="lead">رفع الاستفادة من الطاقة الاستيعابية القائمة دون الحاجة إلى توسعات إنشائية.</p>
+  <div class="ig">
+    <div class="hl"><h3>ضيوف الرحمن</h3><p>انتظار أقل وتجربة أكثر راحة، وإرشاد بلغتهم من غير تطبيق، وسهولة الوصول إلى المرافق والعودة إلى الحافلة، ووقت انتظار يتحول إلى زيارة لمعالم الطائف.</p></div>
+    <div><h3>منظومة النقل</h3><p>توزيع أكثر انتظاماً للوصول على مدار الوقت وبين الميقاتين، وتقليل الاختناقات في المواقف والطرق المؤدية إليها، وتسريع التفويج إلى مكة.</p></div>
+    <div><h3>الجهات المنظمة</h3><p>رؤية لحظية واستباقية توجّه فرق المرور والتنظيم والصيانة والنظافة قبل حدوث المشكلة لا بعدها، وتقلل الشكاوى الناتجة عن ضعف التنسيق.</p></div>
+    <div><h3>الحملات</h3><p>تنسيق أوضح بين السكن والنقل والميقات، ومرونة في التعامل مع التأخير والحالات الطارئة.</p></div>
+    <div><h3>اقتصاد الطائف</h3><p>ساعات الانتظار تتحول إلى زيارات للمعالم والمتاحف والأسواق والمطاعم، فتدعم السياحة المحلية وترفع إنفاق الزوار وتعزز مكانة الطائف بوابةً لضيوف الرحمن.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 22c6 0 6-10 12-10s6 10 12 10" fill="none" stroke="#ff4f7b" stroke-width="3.4" stroke-linecap="round"/><path d="M4 27c6 0 6-6 12-6s6 6 12 6" fill="none" stroke="#3fe0c5" stroke-width="3.4" stroke-linecap="round"/><circle cx="16" cy="6" r="3" fill="#f7c99b"/></svg>انسياب <small>INSYAB</small></a>
+  <p class="mut" style="margin:0">مسار الميقات الذكي · مواقيت الطائف: السيل الكبير ووادي محرم</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const Z={
+  s:{n:'السيل الكبير',cap:120,raw:[62,68,77,88,101,114,126,131,128,119,108,96,85],bal:[62,66,72,79,86,92,97,100,101,99,96,92,88],car:[180,186,194,203,210,216,222,226,228,224,218,210,202]},
+  m:{n:'وادي محرم',cap:70,raw:[30,32,35,37,40,44,47,49,50,48,46,44,42],bal:[30,34,39,44,50,55,59,61,62,60,57,54,51],car:[90,93,96,100,104,107,110,112,113,111,108,104,100]}
+};
+const LV={ok:['انسيابي','var(--ok)','#3ddc97'],warn:['مزدحم','var(--warn)','#ffa940'],bad:['اختناق','var(--bad)','#ff4d5e']};
+const lv=p=>p>=95?'bad':p>=75?'warn':'ok';
+const B=[
+  {p:'1042',c:'حملة النور',n:49,l:'اردو',r:'طريق السيل',e:14,a:'تعديل وقت الوصول',d:'تأخير 15 دقيقة',m:'يرجى تخفيف السرعة والوصول بعد 15 دقيقة من الموعد الحالي.'},
+  {p:'2210',c:'حملة الهدى',n:52,l:'Indonesia',r:'طريق السيل',e:17,a:'تحويل إلى وادي محرم',d:'قبل التفرع',m:'يرجى التحويل إلى ميقات وادي محرم عبر طريق الهدا عند التفرع القادم.'},
+  {p:'0877',c:'حملة السلام',n:45,l:'Türkçe',r:'طريق السيل',e:21,a:'تهدئة في استراحة فرز',d:'20 دقيقة',m:'يرجى التوقف في استراحة الفرز القادمة لمدة 20 دقيقة، وسيصلكم إشعار بموعد التحرك.'},
+  {p:'3315',c:'حملة الفرقان',n:50,l:'العربية',r:'طريق الهدا',e:24,a:'',d:'',m:''},
+  {p:'1590',c:'حملة الإيمان',n:47,l:'English',r:'طريق السيل',e:26,a:'تحويل إلى وادي محرم',d:'قبل التفرع',m:'يرجى التحويل إلى ميقات وادي محرم عبر طريق الهدا عند التفرع القادم.'},
+  {p:'4021',c:'حملة الرضوان',n:51,l:'Français',r:'طريق السيل',e:31,a:'تعديل وقت الوصول',d:'تأخير 10 دقائق',m:'يرجى الوصول بعد 10 دقائق من الموعد الحالي لتفادي ذروة الازدحام.'}
+];
+const RT=[['نظافة','فريق النظافة','#3fe0c5'],['صيانة','فريق الصيانة','#ffa940'],['مياه','خدمات المياه','#7ab8ff'],['زحام','التنظيم والمرور','#ff4d5e']];
+const hm=d=>d.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'});
+const ago=m=>{const d=new Date();d.setMinutes(d.getMinutes()-m);return hm(d)};
+const feed=[{z:'برادات المياه · الممر الشرقي',t:2,at:ago(3)},{z:'دورات المياه · المنطقة 1',t:0,at:ago(7)},{z:'المواقف · الصف C',t:3,at:ago(12)}];
+
+const L={
+ ar:{nm:'العربية',dir:'rtl',hi:'أهلاً بضيف الرحمن',bus:'حافلتك',lot:'الموقف B · الصف 4',back:'موعد العودة',go:'تتحرك الحافلة بعد 25 دقيقة',fac:'المرافق القريبة',f:['دورات المياه','برادات المياه','المصلى','الإسعاف'],u:'م',ann:'وصلنا إلى ميقات السيل الكبير. يرجى الاستعداد للإحرام. حافلتكم في الموقف B، الصف الرابع، والعودة إليها قبل الساعة الحادية عشرة وأربعين دقيقة.',code:'ar-SA'},
+ en:{nm:'English',dir:'ltr',hi:'Welcome, pilgrim',bus:'Your bus',lot:'Lot B · Row 4',back:'Return by',go:'Bus departs in 25 min',fac:'Nearby facilities',f:['Restrooms','Water coolers','Prayer area','First aid'],u:'m',ann:'We have arrived at the Al-Sail Al-Kabir Miqat. Please prepare for Ihram. Your bus is in lot B, row 4. Please return by 11:40.',code:'en-US'},
+ ur:{nm:'اردو',dir:'rtl',hi:'خوش آمدید، اللہ کے مہمان',bus:'آپ کی بس',lot:'پارکنگ B · قطار 4',back:'واپسی کا وقت',go:'بس 25 منٹ میں روانہ ہوگی',fac:'قریبی سہولیات',f:['بیت الخلاء','پانی کے کولر','نماز کی جگہ','طبی امداد'],u:'میٹر',ann:'ہم میقات السیل الکبیر پہنچ گئے ہیں۔ براہ کرم احرام کی تیاری کریں۔ آپ کی بس پارکنگ B، قطار 4 میں ہے۔ 11:40 تک واپس آ جائیں۔',code:'ur-PK'},
+ id:{nm:'Indonesia',dir:'ltr',hi:'Selamat datang, tamu Allah',bus:'Bus Anda',lot:'Parkir B · Baris 4',back:'Kembali pukul',go:'Bus berangkat 25 menit lagi',fac:'Fasilitas terdekat',f:['Toilet','Air minum','Musala','P3K'],u:'m',ann:'Kita telah tiba di Miqat Al-Sail Al-Kabir. Silakan bersiap untuk ihram. Bus Anda di parkir B, baris 4. Mohon kembali sebelum pukul 11.40.',code:'id-ID'},
+ tr:{nm:'Türkçe',dir:'ltr',hi:"Hoş geldiniz, Allah'ın misafiri",bus:'Otobüsünüz',lot:'Otopark B · Sıra 4',back:'Dönüş saati',go:'Otobüs 25 dakika sonra hareket edecek',fac:'Yakındaki tesisler',f:['Tuvaletler','Su sebilleri','Mescit','İlk yardım'],u:'m',ann:"Seyl-i Kebir mikatına ulaştık. Lütfen ihrama hazırlanın. Otobüsünüz B otoparkında, 4. sırada. Lütfen 11.40'a kadar dönün.",code:'tr-TR'},
+ fr:{nm:'Français',dir:'ltr',hi:'Bienvenue, invité du Miséricordieux',bus:'Votre bus',lot:'Parking B · Rangée 4',back:'Retour à',go:'Départ du bus dans 25 min',fac:'Services à proximité',f:['Toilettes','Fontaines d’eau','Salle de prière','Premiers secours'],u:'m',ann:'Nous sommes arrivés au miqat d’Al-Sail Al-Kabir. Veuillez vous préparer à l’ihram. Votre bus est au parking B, rangée 4. Merci de revenir avant 11 h 40.',code:'fr-FR'}
+};
+const P=[
+  {k:'ext',b:'تمديد السكن',s:'طلب تمديد مع السكن، والراحة حتى موعد التحرك المحسوب بدقة.',f:'تمديد السكن'},
+  {k:'vis',b:'زيارة معلم أو متحف',s:'زيارة قصر شبرا التاريخي في الطائف، ثم التحرك في الموعد المحسوب.',f:'زيارة قصر شبرا'},
+  {k:'road',b:'نشاط على الطريق',s:'توقف في مزارع الورد بالهدا على الطريق إلى ميقات وادي محرم.',f:'مزارع الورد بالهدا'}
+];
+
+const st={bal:false,t:6,lang:'ar',plan:''};
+const H=window.claude?.hot;
+const pc=(k,i)=>Math.round(Z[k][st.bal?'bal':'raw'][i]/Z[k].cap*100);
+
+function gauges(){
+  $('#gauges').innerHTML=['s','m'].map(k=>{
+    const v=Z[k][st.bal?'bal':'raw'][st.t],p=pc(k,st.t),l=LV[lv(p)],car=Z[k].car[st.t];
+    return `<div class="g" style="--c:${l[1]}"><div class="top"><h3 style="margin:0">${Z[k].n}</h3><span class="tag"><i class="dot"></i>${l[0]}</span></div>
+    <div class="pc">${p}%</div><div class="meter"><i style="width:${Math.min(p,100)}%"></i></div>
+    <div class="cnt"><div><b>${v}</b><span>حافلة داخل السياج</span></div><div><b>${Math.round(car*.75)}</b><span>سيارة خاصة</span></div><div><b>${Math.round(car*.25)}</b><span>تاكسي</span></div></div></div>`}).join('');
+}
+function alertBox(){
+  const a=$('#alert');
+  if(!st.bal){const i=Z.s.raw.findIndex(v=>v/Z.s.cap>=.95),pk=Math.max(...Z.s.raw.map(v=>Math.round(v/Z.s.cap*100)));
+    a.style.setProperty('--c','var(--bad)');
+    a.innerHTML=`<i class="dot"></i><div><b>تنبؤ: اختناق في السيل الكبير بعد ${i*5} دقيقة</b><p>الذروة المتوقعة ${pk}% من الطاقة الاستيعابية، بينما وادي محرم لا يتجاوز ${Math.max(...Z.m.raw.map(v=>Math.round(v/Z.m.cap*100)))}%.</p></div>`}
+  else{const pk=Math.max(...Z.s.bal.map(v=>Math.round(v/Z.s.cap*100))),pm=Math.max(...Z.m.bal.map(v=>Math.round(v/Z.m.cap*100)));
+    a.style.setProperty('--c','var(--tq)');
+    a.innerHTML=`<i class="dot"></i><div><b>تمت إعادة توزيع 5 حافلات قبل وقوع الاختناق</b><p>الذروة المتوقعة الآن ${pk}% في السيل الكبير و${pm}% في وادي محرم: تعديل وقت لحافلتين، وتهدئة لحافلة، وتحويل لحافلتين.</p></div>`}
+}
+function buses(){
+  $('#buses').innerHTML=B.map(b=>`<tr><td><b>حافلة ${b.p}</b><br><span class="note">${b.c}</span></td><td>${b.n} راكباً · ${b.l}</td><td>${b.r}</td><td>${b.e} د</td><td>${st.bal&&b.a?`<span class="act on">${b.a}</span><br><span class="note">${b.d}</span>`:`<span class="act">${st.bal?'كما هو':'لم يُوجَّه'}</span>`}</td></tr>`).join('');
+  $('#sms').innerHTML=st.bal?B.filter(b=>b.m).map(b=>`<div class="msg"><small>انسياب ← سائق ومشرف ${b.c} · حافلة ${b.p}</small>${b.m}</div>`).join(''):'<div class="empty">لا توجد رسائل بعد. فعّل الموازنة الديناميكية لتُرسل التوجيهات تلقائياً.</div>';
+}
+function map(){
+  for(const k of['s','m']){const c=LV[lv(pc(k,st.t))][2],K=k.toUpperCase();$('#n'+K).setAttribute('fill',c);$('#h'+K).setAttribute('fill',c)}
+  $('#reroute').setAttribute('opacity',st.bal?1:0);$('#rest').setAttribute('opacity',st.bal?1:0);
+  const nS=st.bal?4:7,nM=st.bal?5:2;
+  const dot=(r,i,n,col)=>`<circle r="6" fill="${col}"><animateMotion dur="9s" begin="-${(i*9/n).toFixed(2)}s" repeatCount="indefinite"><mpath href="#${r}"/></animateMotion></circle>`;
+  let h='';for(let i=0;i<nS;i++)h+=dot('rS',i,nS,'#f7c99b');
+  h+=`<path d="M540 170 L400 170" fill="none"/>`;
+  for(let i=0;i<nM;i++)h+=`<circle r="6" fill="#3fe0c5"><animateMotion dur="9s" begin="-${(i*9/nM).toFixed(2)}s" repeatCount="indefinite" path="M540 170 L400 170 C330 170 300 260 210 260 L110 260"/></circle>`;
+  $('#dots').innerHTML=h;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('#map').pauseAnimations?.();
+}
+function chart(){
+  const svg=$('#chart'),w=svg.clientWidth||600,h=240,pl=34,pr=12,pt=14,pb=28;
+  const x=i=>pl+i*(w-pl-pr)/12,y=p=>pt+(1-p/140)*(h-pt-pb);
+  const line=(k,s)=>Z[k][s].map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)} ${y(v/Z[k].cap*100).toFixed(1)}`).join('');
+  let g=`<rect x="${pl}" y="${y(140)}" width="${w-pl-pr}" height="${y(95)-y(140)}" fill="#ff4d5e" opacity=".1"/>`;
+  g+=`<text x="${pl+6}" y="${y(140)+16}" font-size="13" fill="#ff8a96">منطقة الاختناق</text>`;
+  for(const p of[0,50,100]){g+=`<line x1="${pl}" x2="${w-pr}" y1="${y(p)}" y2="${y(p)}" stroke="#4e2140" ${p==100?'stroke-dasharray="5 5" stroke="#d8b6c6"':''}/><text x="${pl-6}" y="${y(p)+4}" font-size="13" fill="#d8b6c6" text-anchor="end">${p}</text>`}
+  for(const i of[0,4,8,12])g+=`<text x="${x(i)}" y="${h-8}" font-size="13" fill="#d8b6c6" text-anchor="${i?i==12?'end':'middle':'start'}">${i?'+'+i*5+' د':'الآن'}</text>`;
+  g+=`<line x1="${x(st.t)}" x2="${x(st.t)}" y1="${pt}" y2="${h-pb}" stroke="#3fe0c5" stroke-width="2"/>`;
+  const C={s:'#f7c99b',m:'#3fe0c5'};
+  for(const k of['s','m']){
+    if(st.bal)g+=`<path d="${line(k,'raw')}" fill="none" stroke="${C[k]}" stroke-width="2" stroke-dasharray="4 5" opacity=".4"/>`;
+    g+=`<path d="${line(k,st.bal?'bal':'raw')}" fill="none" stroke="${C[k]}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    g+=`<circle cx="${x(st.t)}" cy="${y(pc(k,st.t))}" r="6" fill="${C[k]}" stroke="#2a0f22" stroke-width="2"/>`;
+  }
+  const ls=y(pc('s',12)),lm=y(pc('m',12));
+  g+=`<text x="${w-pr}" y="${ls-10}" font-size="13" font-weight="700" fill="${C.s}" text-anchor="end">السيل الكبير</text>`;
+  g+=`<text x="${w-pr}" y="${Math.max(lm+20,ls+18)}" font-size="13" font-weight="700" fill="${C.m}" text-anchor="end">وادي محرم</text>`;
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=g;
+}
+function feedR(){
+  $('#feed').innerHTML=feed.slice(0,5).map(f=>{const r=RT[f.t];return `<div style="--c:${r[2]}"><i>${r[0]}</i><div>${f.z}<br><span>موجّه إلى ${r[1]}</span></div><span>${f.at}</span></div>`}).join('');
+}
+function phone(){
+  const t=L[st.lang],ph=$('#ph');ph.dir=t.dir;
+  ph.innerHTML=`<div class="hi">${t.hi}</div>
+  <div class="bar2"><i class="dot"></i>${t.go}</div>
+  <div class="card"><small>${t.bus} · 1042</small><b>${t.lot}</b><div class="lot">${Array.from({length:18},(_,i)=>`<i class="${i==9?'me':''}"></i>`).join('')}</div></div>
+  <div class="card"><small>${t.back}</small><b dir="ltr">11:40</b></div>
+  <div class="card" style="box-shadow:none;background:transparent;padding:0;margin:0"><small style="margin-bottom:8px">${t.fac}</small></div>
+  <div class="fl">${t.f.map((f,i)=>`<div>${f}<span dir="ltr">${[80,45,120,60][i]} ${t.u}</span></div>`).join('')}</div>`;
+  $('#langs').innerHTML=Object.entries(L).map(([k,v])=>`<button data-l="${k}" aria-pressed="${k==st.lang}">${v.nm}</button>`).join('');
+  const a=$('#annt');a.dir=t.dir;a.textContent=t.ann;
+}
+function plans(){
+  $('#opt').innerHTML=P.map(p=>`<button data-p="${p.k}" aria-pressed="${p.k==st.plan}"><b>${p.b}</b><span>${p.s}</span></button>`).join('');
+  const g=$('#gapb'),p=P.find(p=>p.k==st.plan);
+  g.className='t2'+(p?' f':'');g.innerHTML=p?`<b>${p.f}</b>بدل الانتظار في الحافلة`:'<b>فجوة ساعتين</b>انتظار داخل الحافلة';
+}
+function all(){
+  $('#bal').setAttribute('aria-pressed',st.bal);$('#swl').textContent=st.bal?'مفعّلة: يجري توجيه الحافلات':'متوقفة: الوصول كما هو';
+  $('#tm').value=st.t;$('#tmo').textContent=st.t?`+${st.t*5} دقيقة`:'الآن';
+  gauges();alertBox();buses();map();chart();
+}
+function start(d){
+  Object.assign(st,d&&typeof d=='object'?d:{});
+  if(!L[st.lang])st.lang='ar';
+  all();feedR();phone();plans();
+  $('#bal').addEventListener('click',()=>{st.bal=!st.bal;all()});
+  $('#tm').addEventListener('input',e=>{st.t=+e.target.value;all()});
+  document.querySelector('.rep').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;feed.unshift({z:$('#zone').value,t:+b.dataset.t,at:hm(new Date())});feedR()});
+  $('#langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.lang=b.dataset.l;phone()});
+  $('#opt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.plan=st.plan==b.dataset.p?'':b.dataset.p;plans()});
+  $('#say').addEventListener('click',()=>{try{const u=new SpeechSynthesisUtterance(L[st.lang].ann);u.lang=L[st.lang].code;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}});
+  const ro=new ResizeObserver(chart);ro.observe($('#chart'));
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector('.art svg').pauseAnimations?.();
+  H?.snapshot?.(()=>({bal:st.bal,t:st.t,lang:st.lang,plan:st.plan}));
+}
+H?.ready?H.ready(start):start(H?.data??{});
+}
+</script>
+</body>
+</html>
