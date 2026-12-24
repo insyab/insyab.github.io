@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>انسياب تجربة الضيف</title>
+<meta name="claude:search" content="نموذج تفاعلي لصفحة الراكب في نظام انسياب: يمسح ضيف الرحمن رمز QR على الكرسي فيختار لغته ويرى عدّاداً حياً لموعد تحرك حافلته وموقعها والمرافق القريبة مع إرشاد على مخطط للميقات. يعرض داخل إطار جوال بألوان وردية وفيروزية مع لوحة محاكاة جانبية لتقديم الوقت وتشغيل الإعلان الصوتي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1d0a17;--s1:#2a0f22;--ln:#4e2140;--ink:#fdf0f4;--mut:#d8b6c6;--rose:#ff4f7b;--tq:#3fe0c5;--sand:#f7c99b;--pk:#fbf3f6;--pi:#2a0f22;--pm:#8a5a72;--ok:#1fb57a;--warn:#e98a12;--bad:#e5384b;--hd:'Alexandria','IBM Plex Sans Arabic',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--tq);outline-offset:2px;border-radius:10px}
+h1,h2,h3{font-family:var(--hd);margin:0;line-height:1.2}
+.page{min-height:100%;display:grid;grid-template-columns:auto minmax(0,440px);gap:clamp(28px,5vw,72px);justify-content:center;align-items:center;padding:32px max(4vw,16px)}
+.side h1{font-size:clamp(30px,3.6vw,44px);font-weight:800;margin-bottom:14px}
+.side h1 span{color:var(--rose)}
+.side p{color:var(--mut);margin:0 0 18px}
+.ctl{display:grid;gap:10px;margin:22px 0}
+.ctl button{min-height:52px;border-radius:14px;background:var(--s1);border:1px solid var(--ln);text-align:start;padding:0 18px;font-weight:600;display:flex;align-items:center;gap:12px}
+.ctl button:hover{border-color:var(--tq)}
+.ctl svg{width:20px;height:20px;flex:none;color:var(--tq)}
+.note{font-size:13px;color:var(--mut)}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--tq);font-weight:700;text-decoration:none;margin-bottom:18px}
+
+.phone{width:380px;border-radius:52px;background:#0c0409;padding:12px;border:1px solid #5b2a4a;box-shadow:0 50px 100px -30px #000,inset 0 0 0 2px #2a1020}
+.scr{height:min(780px,calc(100vh - 88px));min-height:620px;border-radius:42px;background:var(--pk);color:var(--pi);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.notch{width:120px;height:28px;background:#0c0409;border-radius:0 0 18px 18px;margin:0 auto;flex:none}
+.top{display:flex;align-items:center;gap:8px;padding:8px 18px 4px;flex:none}
+.top b{font-family:var(--hd);font-size:17px;margin-inline-end:auto;display:flex;align-items:center;gap:8px}
+.ib{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#fff;box-shadow:0 3px 12px -6px rgba(80,20,50,.35);color:var(--pi)}
+.ib svg{width:20px;height:20px}
+.body{flex:1;overflow-y:auto;padding:8px 18px 18px;scrollbar-width:none}
+.hi{font-family:var(--hd);font-weight:700;font-size:22px;margin:8px 0 14px;line-height:1.3}
+.cd{background:var(--pi);color:#fdf0f4;border-radius:24px;padding:18px;margin-bottom:12px}
+.cd small{font-size:14px;color:#d8b6c6;display:flex;align-items:center;gap:10px}
+.cd .t{font-family:var(--hd);font-weight:800;font-size:46px;line-height:1.1;margin:6px 0 10px;direction:ltr;text-align:end}
+.cd .bar{height:8px;border-radius:8px;background:#4e2140;overflow:hidden}
+.cd .bar i{display:block;height:100%;background:var(--c,var(--tq));border-radius:8px;transition:width 1s linear}
+.cd.w{--c:#ffa940}.cd.u{--c:#ff4d5e}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c,var(--tq));box-shadow:0 0 0 4px color-mix(in srgb,var(--c,var(--tq)) 30%,transparent)}
+.card{background:#fff;border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 4px 18px -8px rgba(80,20,50,.25)}
+.card small{color:var(--pm);font-size:13px;display:block}
+.card b{font-family:var(--hd);font-size:19px}
+.row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.lot{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:12px 0}
+.lot i{height:24px;border-radius:5px;background:#eadbe2}
+.lot i.me{background:var(--rose);box-shadow:0 0 0 3px #ffd0dc}
+.pb{width:100%;min-height:50px;border-radius:16px;background:var(--rose);color:#2a0716;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}
+.pb.s{background:#fff;color:var(--pi);box-shadow:0 4px 14px -8px rgba(80,20,50,.3)}
+.pb svg{width:20px;height:20px}
+.trip{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:14px 0 6px}
+.trip div{text-align:center;font-size:13px;color:var(--pm)}
+.trip i{display:block;height:6px;border-radius:6px;background:#eadbe2;margin-bottom:6px}
+.trip .d i{background:var(--tq)}.trip .a i{background:var(--rose)}.trip .a{color:var(--pi);font-weight:700}
+.sec{font-size:14px;color:var(--pm);margin:16px 0 8px;font-weight:600}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fl button{background:#fff;border-radius:16px;padding:12px;text-align:start;box-shadow:0 4px 14px -8px rgba(80,20,50,.25);min-height:70px;font-size:15px;font-weight:600}
+.fl span{display:block;color:var(--pm);font-size:13px;font-weight:400}
+.lst{display:grid;gap:8px}
+.lst button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:10px 12px;text-align:start;box-shadow:0 4px 14px -8px rgba(80,20,50,.25);min-height:64px}
+.lst .k{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-family:var(--hd);font-weight:800;color:#fff;background:var(--kc)}
+.lst b{font-weight:600;display:block}
+.lst span{font-size:13px;color:var(--pm)}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;background:color-mix(in srgb,var(--c) 15%,#fff);color:var(--c);white-space:nowrap}
+.map{background:#fff;border-radius:22px;padding:8px;margin-bottom:12px;box-shadow:0 4px 18px -8px rgba(80,20,50,.25)}
+.map svg{display:block;width:100%;height:auto}
+.map small{display:block;text-align:center;font-size:12px;color:var(--pm);padding-bottom:4px}
+.steps{counter-reset:s;display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px;font-size:15px}
+.steps li::before{counter-increment:s;content:counter(s);width:30px;height:30px;flex:none;border-radius:50%;background:var(--pi);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.ch button{min-height:52px;border-radius:16px;background:#fff;font-weight:600;font-size:14px;border:2px solid transparent;padding:6px}
+.ch button[aria-pressed=true]{border-color:var(--tq);background:#e7fbf7}
+.nt{display:grid;gap:8px}
+.nt div{background:#fff;border-radius:16px;padding:12px 14px;font-size:15px;border-inline-start:4px solid var(--c,var(--tq))}
+.nt small{display:block;color:var(--pm);font-size:12px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #f0e2e8;flex:none;padding:6px 6px 14px}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--pm);min-height:52px;justify-content:center;border-radius:12px}
+.tabs svg{width:22px;height:22px}
+.tabs button[aria-current=true]{color:var(--rose);font-weight:700}
+.toast{position:absolute;top:40px;inset-inline:12px;background:var(--pi);color:#fdf0f4;border-radius:20px;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px -14px rgba(0,0,0,.6);transform:translateY(-160%);transition:transform .4s;z-index:5}
+.toast.on{transform:none}
+.toast p{margin:0;font-size:14px;flex:1}
+.toast button{background:var(--rose);color:#2a0716;border-radius:12px;min-height:40px;padding:0 14px;font-weight:700;flex:none}
+.toast .dot{--c:#ffa940}
+.lang{flex:1;display:flex;flex-direction:column;padding:10px 22px 22px}
+.qr{width:96px;height:96px;margin:18px auto 10px;border-radius:20px;background:#fff;display:grid;place-items:center;box-shadow:0 6px 20px -10px rgba(80,20,50,.4)}
+.lang h2{text-align:center;font-size:24px;margin:8px 0 2px}
+.lang p{text-align:center;color:var(--pm);font-size:14px;margin:0 0 16px}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lg button{min-height:60px;border-radius:18px;background:#fff;font-weight:700;font-size:16px;box-shadow:0 4px 14px -8px rgba(80,20,50,.3);border:2px solid transparent}
+.lg button[aria-pressed=true]{border-color:var(--rose);background:#fff0f4}
+.seat{text-align:center;font-size:13px;color:var(--pm);margin-top:auto;padding-top:16px}
+@media(max-width:860px){.page{grid-template-columns:minmax(0,1fr);justify-items:center}.side{order:2;max-width:520px}}
+@media(max-width:440px){.page{padding:0 0 24px}.phone{width:100%;border-radius:0;padding:0;border:0;box-shadow:none;background:none}.scr{border-radius:0;height:100dvh;min-height:0}.notch{display:none}.side{padding:0 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="phone"><div class="scr" id="scr"><div class="notch"></div><div class="toast" id="toast" role="status"><i class="dot"></i><p id="tmsg"></p><button id="tok">OK</button></div><div id="app" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div></div>
+  <div class="side">
+    <a class="back" href="index.html">العودة إلى موقع انسياب</a>
+    <h1>أنت الآن <span>ضيف الرحمن</span></h1>
+    <p>مسحت رمز QR على الكرسي رقم 14 في الحافلة 1042، وفُتحت هذه الصفحة في متصفح جوالك مباشرة، بلا تطبيق وبلا تسجيل. اختر لغتك وتنقّل بين الصفحات كما يفعل الراكب.</p>
+    <div class="ctl">
+      <button id="ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6l7 6-7 6zM13 6l7 6-7 6z"/></svg>تقديم الوقت 5 دقائق</button>
+      <button id="near"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4zM17 9a4 4 0 0 1 0 6"/></svg>محاكاة الوصول إلى الميقات: إعلان صوتي</button>
+      <button id="rst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>إعادة التجربة من البداية</button>
+    </div>
+    <p class="note">نموذج تفاعلي: موقع الحافلة والمرافق والمسافات والمخطط بيانات توضيحية. الإعلان الصوتي يعمل إن كان المتصفح يدعم القراءة الصوتية.</p>
+  </div>
+</div>
+
+<script>
+{
+const T={
+ar:{nm:'العربية',dir:'rtl',code:'ar-SA',seat:'كرسي 14 · حافلة 1042',pick:'اختر لغتك',pickS:'ستظهر لك كل المعلومات بهذه اللغة',start:'متابعة',hi:'أهلاً بضيف الرحمن',dep:'تتحرك الحافلة بعد',late:'الحافلة تتحرك الآن',bus:'حافلتك',lot:'الموقف B · الصف 4',back:'موعد العودة',fac:'المرافق القريبة',f:['دورات المياه','برادات المياه','المصلى','الإسعاف'],u:'م',tabs:['الرئيسية','المرافق','حافلتي','التنبيهات'],trip:['السكن','الطريق','الميقات','مكة'],here:'أنت هنا',find:'أرشدني إلى حافلتي',walk:'{n} دقائق مشياً',cr:['هادئ','متوسط','مزدحم'],st:['اخرج إلى الممر الرئيسي','اتبع الخط الوردي على المخطط','ستجد وجهتك أمامك'],listen:'استمع للإعلان',chS:'كيف تريد أن يصلك تنبيه التحرك؟',ch:['تنبيه المتصفح','رسالة نصية'],n1:'تم ربطك بالحافلة 1042',n2:'وصلت الحافلة إلى ميقات السيل الكبير',n3:'حافلتك تتحرك بعد 5 دقائق. عد إلى الموقف B، الصف 4',n4:'سيصلك تنبيه التحرك عبر: {c}',ann:'وصلنا إلى ميقات السيل الكبير. يرجى الاستعداد للإحرام. حافلتكم في الموقف B، الصف الرابع. العودة قبل الساعة {t}.',ok:'حسناً',mapn:'مخطط توضيحي للميقات',lotL:'المواقف',mosq:'المسجد'},
+en:{nm:'English',dir:'ltr',code:'en-US',seat:'Seat 14 · Bus 1042',pick:'Choose your language',pickS:'All information will appear in this language',start:'Continue',hi:'Welcome, pilgrim',dep:'Bus departs in',late:'The bus is departing now',bus:'Your bus',lot:'Lot B · Row 4',back:'Return by',fac:'Nearby facilities',f:['Restrooms','Water coolers','Prayer area','First aid'],u:'m',tabs:['Home','Facilities','My bus','Alerts'],trip:['Hotel','Road','Miqat','Makkah'],here:'You are here',find:'Guide me to my bus',walk:'{n} min walk',cr:['Quiet','Moderate','Busy'],st:['Head to the main walkway','Follow the pink line on the map','Your destination is ahead'],listen:'Play announcement',chS:'How should we alert you before departure?',ch:['Browser alert','Text message'],n1:'You are linked to bus 1042',n2:'Your bus has arrived at Al-Sail Al-Kabir Miqat',n3:'Your bus departs in 5 minutes. Return to Lot B, Row 4',n4:'Departure alerts will reach you by: {c}',ann:'We have arrived at Al-Sail Al-Kabir Miqat. Please prepare for Ihram. Your bus is in Lot B, Row 4. Please return by {t}.',ok:'OK',mapn:'Illustrative miqat map',lotL:'Parking',mosq:'Mosque'},
+ur:{nm:'اردو',dir:'rtl',code:'ur-PK',seat:'نشست 14 · بس 1042',pick:'اپنی زبان منتخب کریں',pickS:'تمام معلومات اسی زبان میں دکھائی جائیں گی',start:'جاری رکھیں',hi:'خوش آمدید، اللہ کے مہمان',dep:'روانگی میں باقی وقت',late:'بس اب روانہ ہو رہی ہے',bus:'آپ کی بس',lot:'پارکنگ B · قطار 4',back:'واپسی کا وقت',fac:'قریبی سہولیات',f:['بیت الخلاء','پانی کے کولر','نماز کی جگہ','طبی امداد'],u:'میٹر',tabs:['ہوم','سہولیات','میری بس','اطلاعات'],trip:['رہائش','راستہ','میقات','مکہ'],here:'آپ یہاں ہیں',find:'مجھے میری بس تک لے چلیں',walk:'{n} منٹ پیدل',cr:['پرسکون','درمیانہ','رش'],st:['مرکزی راستے کی طرف جائیں','نقشے پر گلابی لکیر پر چلیں','آپ کی منزل سامنے ہے'],listen:'اعلان سنیں',chS:'روانگی سے پہلے اطلاع کیسے چاہیے؟',ch:['براؤزر الرٹ','ایس ایم ایس'],n1:'آپ بس 1042 سے منسلک ہیں',n2:'بس میقات السیل الکبیر پہنچ گئی ہے',n3:'آپ کی بس 5 منٹ میں روانہ ہوگی۔ پارکنگ B، قطار 4 پر واپس آئیں',n4:'روانگی کی اطلاع اس ذریعے سے ملے گی: {c}',ann:'ہم میقات السیل الکبیر پہنچ گئے ہیں۔ براہ کرم احرام کی تیاری کریں۔ آپ کی بس پارکنگ B، قطار 4 میں ہے۔ {t} تک واپس آ جائیں۔',ok:'ٹھیک ہے',mapn:'میقات کا توضیحی نقشہ',lotL:'پارکنگ',mosq:'مسجد'},
+id:{nm:'Indonesia',dir:'ltr',code:'id-ID',seat:'Kursi 14 · Bus 1042',pick:'Pilih bahasa Anda',pickS:'Semua informasi akan tampil dalam bahasa ini',start:'Lanjutkan',hi:'Selamat datang, tamu Allah',dep:'Bus berangkat dalam',late:'Bus berangkat sekarang',bus:'Bus Anda',lot:'Parkir B · Baris 4',back:'Kembali pukul',fac:'Fasilitas terdekat',f:['Toilet','Air minum','Musala','P3K'],u:'m',tabs:['Beranda','Fasilitas','Bus saya','Notifikasi'],trip:['Hotel','Jalan','Miqat','Makkah'],here:'Anda di sini',find:'Antar saya ke bus',walk:'{n} menit jalan kaki',cr:['Sepi','Sedang','Ramai'],st:['Menuju jalur utama','Ikuti garis merah muda di peta','Tujuan Anda ada di depan'],listen:'Putar pengumuman',chS:'Bagaimana Anda ingin diberi tahu sebelum berangkat?',ch:['Notifikasi browser','SMS'],n1:'Anda terhubung dengan bus 1042',n2:'Bus telah tiba di Miqat Al-Sail Al-Kabir',n3:'Bus Anda berangkat 5 menit lagi. Kembali ke Parkir B, Baris 4',n4:'Pemberitahuan keberangkatan akan dikirim melalui: {c}',ann:'Kita telah tiba di Miqat Al-Sail Al-Kabir. Silakan bersiap untuk ihram. Bus Anda di Parkir B, Baris 4. Mohon kembali sebelum pukul {t}.',ok:'Oke',mapn:'Peta ilustrasi miqat',lotL:'Parkir',mosq:'Masjid'},
+tr:{nm:'Türkçe',dir:'ltr',code:'tr-TR',seat:'Koltuk 14 · Otobüs 1042',pick:'Dilinizi seçin',pickS:'Tüm bilgiler bu dilde gösterilecek',start:'Devam',hi:"Hoş geldiniz, Allah'ın misafiri",dep:'Kalkışa kalan süre',late:'Otobüs şimdi kalkıyor',bus:'Otobüsünüz',lot:'Otopark B · Sıra 4',back:'Dönüş saati',fac:'Yakındaki tesisler',f:['Tuvaletler','Su sebilleri','Mescit','İlk yardım'],u:'m',tabs:['Ana sayfa','Tesisler','Otobüsüm','Bildirimler'],trip:['Otel','Yol','Mikat','Mekke'],here:'Buradasınız',find:'Beni otobüsüme götür',walk:'{n} dk yürüme',cr:['Sakin','Orta','Kalabalık'],st:['Ana yürüyüş yoluna çıkın','Haritadaki pembe çizgiyi izleyin','Hedefiniz tam önünüzde'],listen:'Anonsu dinle',chS:'Kalkıştan önce nasıl bilgilendirilmek istersiniz?',ch:['Tarayıcı bildirimi','SMS'],n1:'1042 numaralı otobüse bağlandınız',n2:'Otobüs Seyl-i Kebir mikatına ulaştı',n3:'Otobüsünüz 5 dakika sonra kalkıyor. Otopark B, Sıra 4’e dönün',n4:'Kalkış bildirimleri şu yolla gelecek: {c}',ann:'Seyl-i Kebir mikatına ulaştık. Lütfen ihrama hazırlanın. Otobüsünüz Otopark B, Sıra 4’te. Lütfen saat {t}’e kadar dönün.',ok:'Tamam',mapn:'Mikatın temsili haritası',lotL:'Otopark',mosq:'Mescit'},
+fr:{nm:'Français',dir:'ltr',code:'fr-FR',seat:'Siège 14 · Bus 1042',pick:'Choisissez votre langue',pickS:'Toutes les informations s’afficheront dans cette langue',start:'Continuer',hi:'Bienvenue, invité du Miséricordieux',dep:'Départ du bus dans',late:'Le bus part maintenant',bus:'Votre bus',lot:'Parking B · Rangée 4',back:'Retour avant',fac:'Services à proximité',f:['Toilettes','Fontaines d’eau','Salle de prière','Premiers secours'],u:'m',tabs:['Accueil','Services','Mon bus','Alertes'],trip:['Hôtel','Route','Miqat','La Mecque'],here:'Vous êtes ici',find:'Guidez-moi vers mon bus',walk:'{n} min à pied',cr:['Calme','Modéré','Bondé'],st:['Rejoignez l’allée principale','Suivez la ligne rose sur le plan','Votre destination est devant vous'],listen:'Écouter l’annonce',chS:'Comment souhaitez-vous être prévenu avant le départ ?',ch:['Alerte navigateur','SMS'],n1:'Vous êtes associé au bus 1042',n2:'Le bus est arrivé au miqat d’Al-Sail Al-Kabir',n3:'Votre bus part dans 5 minutes. Retournez au parking B, rangée 4',n4:'Les alertes de départ vous parviendront par : {c}',ann:'Nous sommes arrivés au miqat d’Al-Sail Al-Kabir. Veuillez vous préparer à l’ihram. Votre bus est au parking B, rangée 4. Merci de revenir avant {t}.',ok:'OK',mapn:'Plan illustratif du miqat',lotL:'Parking',mosq:'Mosquée'}
+};
+const F=[ // facility: distance, crowd, color, marker pos, route
+ {d:80,c:1,k:'#7a5cff',x:45,y:112,r:[[150,152],[45,152],[45,128]]},
+ {d:45,c:0,k:'#2b9fe0',x:255,y:112,r:[[150,152],[255,152],[255,128]]},
+ {d:120,c:2,k:'#1fb57a',x:150,y:56,r:[[150,152],[150,84]]},
+ {d:60,c:0,k:'#e5384b',x:45,y:46,r:[[150,152],[95,152],[95,46],[62,46]]}
+];
+const BUS={d:150,r:[[150,152],[150,196],[204,196],[204,214]]};
+const CRC=['#1fb57a','#e98a12','#e5384b'];
+const DUR=25*60e3;
+const ico={
+ home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ pin:'<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+ bus:'<rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/>',
+ bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+ spk:'<path d="M4 9v6h4l5 4V5L8 9H4zM17 9a4 4 0 0 1 0 6"/>',
+ arr:'<path d="M15 5l-7 7 7 7"/>',
+ walk:'<circle cx="13" cy="4" r="2"/><path d="M9 21l3-7 3 3v5M8 12l3-4 4 3 3 1"/>'
+};
+const sv=(n,flip)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${flip?' style="transform:scaleX(-1)"':''}>${ico[n]}</svg>`;
+const $=s=>document.querySelector(s);
+const hm=ms=>new Date(ms).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+const H=window.claude?.hot;
+const fresh=()=>({lang:'ar',scr:'lang',tab:0,dir:-1,end:Date.now()+DUR,ch:0,notes:[{k:'n1',at:Date.now()-6e5},{k:'n2',at:Date.now()-12e4}],warned:false});
+let st=fresh();
+const t=()=>T[st.lang]||T.ar;
+const left=()=>Math.max(0,st.end-Date.now());
+const mins=d=>Math.max(1,Math.ceil(d/60));
+
+function mapSVG(target){
+  const L=t(),route=target===-2?BUS.r:target>=0?F[target].r:null;
+  let g=`<rect x="0" y="0" width="300" height="250" rx="16" fill="#f7eef2"/>
+  <path d="M20 152H280M150 20V200M95 152V40M255 152V100M150 196H270" stroke="#fff" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <rect x="112" y="24" width="76" height="40" rx="8" fill="#e7dbe1"/><text x="150" y="76" text-anchor="middle" font-size="11" fill="#8a5a72">${L.mosq}</text>
+  <rect x="20" y="188" width="260" height="56" rx="10" fill="#efe3e9"/><text x="34" y="182" font-size="11" fill="#8a5a72">${L.lotL}</text>`;
+  for(let i=0;i<8;i++)g+=`<rect x="${28+i*31}" y="206" width="24" height="30" rx="4" fill="${i==5&&target===-2?'#ff4f7b':'#e2d2da'}"/>`;
+  if(target!==-2)g+=`<rect x="183" y="206" width="24" height="30" rx="4" fill="#ff4f7b" opacity=".55"/>`;
+  F.forEach((f,i)=>{const on=target===i;g+=`<circle cx="${f.x}" cy="${f.y}" r="${on?15:11}" fill="${f.k}" ${target>=0&&!on||target===-2?'opacity=".35"':''}/><text x="${f.x}" y="${f.y+4}" text-anchor="middle" font-size="${on?13:11}" font-weight="700" fill="#fff">${'RWPA'[i]}</text>`;if(on||target===-1)g+=`<text x="${f.x}" y="${f.y-(on?21:16)}" text-anchor="middle" font-size="11" font-weight="700" fill="#2a0f22">${L.f[i]}</text>`});
+  if(route)g+=`<polyline points="${route.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#ff4f7b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 9"/>`;
+  g+=`<circle cx="150" cy="152" r="16" fill="#3fe0c5" opacity=".3"><animate attributeName="r" values="10;22" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;0" dur="1.6s" repeatCount="indefinite"/></circle><circle cx="150" cy="152" r="8" fill="#0fae96" stroke="#fff" stroke-width="3"/>
+  <text x="${target===-1?200:150}" y="${target===-1?172:174}" text-anchor="middle" font-size="11" font-weight="700" fill="#0b7d6c">${L.here}</text>`;
+  return `<div class="map"><svg viewBox="0 0 300 250" role="img" aria-label="${L.mapn}" style="direction:ltr">${g}</svg><small>${L.mapn}</small></div>`;
+}
+function cdHTML(){
+  const L=t(),ms=left(),s=Math.ceil(ms/1000),cls=ms<=3e5?'u':ms<=6e5?'w':'';
+  return `<div class="cd ${cls}" id="cd"><small><i class="dot"></i>${ms?L.dep:L.late}</small><div class="t" id="cdt">${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}</div><div class="bar"><i id="cdb" style="width:${(ms/DUR*100).toFixed(1)}%"></i></div></div>`;
+}
+const busCard=L=>`<div class="card"><small>${L.bus} · 1042</small><b>${L.lot}</b><div class="lot">${Array.from({length:18},(_,i)=>`<i class="${i==9?'me':''}"></i>`).join('')}</div><div class="row"><div><small>${L.back}</small><b dir="ltr">${hm(st.end)}</b></div></div></div>`;
+const facBtns=L=>`<div class="fl">${F.map((f,i)=>`<button data-f="${i}">${L.f[i]}<span dir="auto">${f.d} ${L.u}</span></button>`).join('')}</div>`;
+
+function view(){
+  const L=t(),A=$('#app'),scr=$('#scr');scr.dir=L.dir;scr.lang=st.lang;
+  if(st.scr==='lang'){
+    A.innerHTML=`<div class="lang"><div class="qr"><svg width="62" height="62" viewBox="0 0 24 24" fill="#2a0f22"><rect x="2" y="2" width="8" height="8" rx="1.5"/><rect x="14" y="2" width="8" height="8" rx="1.5"/><rect x="2" y="14" width="8" height="8" rx="1.5"/><rect x="14" y="14" width="3" height="3"/><rect x="19" y="19" width="3" height="3"/><rect x="14" y="19" width="3" height="3"/><rect x="19" y="14" width="3" height="3"/><rect x="4.5" y="4.5" width="3" height="3" fill="#fbf3f6"/><rect x="16.5" y="4.5" width="3" height="3" fill="#fbf3f6"/><rect x="4.5" y="16.5" width="3" height="3" fill="#fbf3f6"/></svg></div>
+    <h2>${L.pick}</h2><p>${L.pickS}</p>
+    <div class="lg">${Object.entries(T).map(([k,v])=>`<button data-l="${k}" lang="${k}" aria-pressed="${k===st.lang}">${v.nm}</button>`).join('')}</div>
+    <button class="pb" id="go" style="margin-top:18px">${L.start}</button>
+    <div class="seat">${L.seat}</div></div>`;
+    return;
+  }
+  let b='';
+  if(st.dir!==-1&&st.dir!==undefined&&st.dir!==null&&st.dir>=-2&&st.dir!==-1){
+    const isBus=st.dir===-2,f=isBus?BUS:F[st.dir],name=isBus?`${L.bus} · ${L.lot}`:L.f[st.dir];
+    b=`<button class="pb s" id="x" style="width:auto;padding:0 14px;margin:6px 0 10px">${sv('arr',L.dir==='ltr')}</button>
+    <div class="hi" style="margin-top:0">${name}</div>${mapSVG(st.dir)}
+    <div class="card"><div class="row"><div><small>${sv('walk')}</small><b>${L.walk.replace('{n}',mins(f.d))}</b></div><b dir="auto">${f.d} ${L.u}</b></div></div>
+    <ol class="steps">${L.st.map(s=>`<li>${s}</li>`).join('')}</ol>`;
+  } else if(st.tab===0){
+    b=`<div class="hi">${L.hi}</div>${cdHTML()}${busCard(L)}<button class="pb" data-f="-2">${sv('pin')}${L.find}</button>
+    <div class="trip">${L.trip.map((s,i)=>`<div class="${i<2?'d':i==2?'a':''}"><i></i>${s}</div>`).join('')}</div>
+    <div class="sec">${L.fac}</div>${facBtns(L)}
+    <button class="pb s" data-say style="margin-top:12px">${sv('spk')}${L.listen}</button>`;
+  } else if(st.tab===1){
+    b=`<div class="hi">${L.fac}</div>${mapSVG(-1)}<div class="lst">${F.map((f,i)=>`<button data-f="${i}"><span class="k" style="--kc:${f.k}">${'RWPA'[i]}</span><div><b>${L.f[i]}</b><span>${L.walk.replace('{n}',mins(f.d))} · <span dir="auto">${f.d} ${L.u}</span></span></div><span class="tag" style="--c:${CRC[f.c]}">${L.cr[f.c]}</span></button>`).join('')}</div>`;
+  } else if(st.tab===2){
+    b=`<div class="hi">${L.tabs[2]}</div>${cdHTML()}${mapSVG(-2)}${busCard(L)}<button class="pb" data-f="-2">${sv('pin')}${L.find}</button>`;
+  } else {
+    b=`<div class="hi">${L.tabs[3]}</div><div class="sec" style="margin-top:0">${L.chS}</div>
+    <div class="ch">${L.ch.map((c,i)=>`<button data-c="${i}" aria-pressed="${i===st.ch}">${c}</button>`).join('')}</div>
+    <div class="sec">${L.tabs[3]}</div>
+    <div class="nt">${st.notes.slice().reverse().map(n=>`<div style="--c:${n.k==='n3'?'#e98a12':'#3fe0c5'}">${L[n.k].replace('{c}',L.ch[n.c||0])}<small dir="ltr" style="text-align:end">${hm(n.at)}</small></div>`).join('')}</div>`;
+  }
+  A.innerHTML=`<div class="top"><b><svg width="24" height="24" viewBox="0 0 32 32"><path d="M4 22c6 0 6-10 12-10s6 10 12 10" fill="none" stroke="#ff4f7b" stroke-width="3.4" stroke-linecap="round"/><path d="M4 27c6 0 6-6 12-6s6 6 12 6" fill="none" stroke="#0fae96" stroke-width="3.4" stroke-linecap="round"/></svg>انسياب</b><button class="ib" data-say aria-label="${L.listen}">${sv('spk')}</button><button class="ib" id="lg" aria-label="Language">${sv('globe')}</button></div>
+  <div class="body" id="bd">${b}</div>
+  <nav class="tabs">${['home','pin','bus','bell'].map((n,i)=>`<button data-t="${i}" aria-current="${st.dir===-1&&i===st.tab}">${sv(n)}${L.tabs[i]}</button>`).join('')}</nav>`;
+}
+function toast(msg){$('#tmsg').textContent=msg;$('#tok').textContent=t().ok;$('#toast').classList.add('on')}
+function say(){
+  const L=t(),txt=L.ann.replace('{t}',hm(st.end));
+  try{const u=new SpeechSynthesisUtterance(txt);u.lang=L.code;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+  return txt;
+}
+function tick(){
+  if(st.scr!=='app')return;
+  const ms=left();
+  if(ms<=3e5&&!st.warned){st.warned=true;st.notes.push({k:'n3',at:Date.now()});toast(t().n3);if(st.tab===3&&st.dir===-1)view()}
+  const cd=$('#cd');if(!cd)return;
+  const s=Math.ceil(ms/1000),cls=ms<=3e5?'u':ms<=6e5?'w':'';
+  cd.className='cd '+cls;$('#cdt').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;$('#cdb').style.width=(ms/DUR*100).toFixed(1)+'%';
+  if(!ms)cd.querySelector('small').innerHTML=`<i class="dot"></i>${t().late}`;
+}
+function start(d){
+  if(d&&typeof d==='object'&&d.end)st=Object.assign(fresh(),d);
+  if(!T[st.lang])st.lang='ar';
+  view();
+  $('#app').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.l){st.lang=b.dataset.l;view();return}
+    if(b.id==='go'){st.scr='app';st.tab=0;st.dir=-1;view();return}
+    if(b.id==='lg'){st.scr='lang';view();return}
+    if(b.id==='x'){st.dir=-1;view();return}
+    if('say' in b.dataset){say();return}
+    if(b.dataset.t){st.tab=+b.dataset.t;st.dir=-1;view();$('#bd').scrollTop=0;return}
+    if(b.dataset.f){st.dir=+b.dataset.f;view();$('#bd').scrollTop=0;return}
+    if(b.dataset.c){st.ch=+b.dataset.c;st.notes.push({k:'n4',c:st.ch,at:Date.now()});view();return}
+  });
+  $('#tok').addEventListener('click',()=>$('#toast').classList.remove('on'));
+  $('#ff').addEventListener('click',()=>{st.end-=5*60e3;if(st.scr!=='app'){st.scr='app';view()}tick()});
+  $('#near').addEventListener('click',()=>{if(st.scr!=='app'){st.scr='app';view()}toast(say())});
+  $('#rst').addEventListener('click',()=>{try{speechSynthesis.cancel()}catch(e){}st=fresh();$('#toast').classList.remove('on');view()});
+  setInterval(tick,1000);
+  H?.snapshot?.(()=>st);
+}
+H?.ready?H.ready(start):start(H?.data??{});
+}
+</script>
+</body>
+</html>
